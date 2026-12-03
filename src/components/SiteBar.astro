@@ -2,7 +2,7 @@
 // The site bar on every page but the homepage: the wordmark (home), the way back, and the five halls, so a visitor can
 // cross from any page to any hall. Halls that are not open yet are shown, muted, but are not links; opening one in
 // src/data/home.ts turns it into a link here too. Page-specific links (a lesson's glossary, its sources) sit at the
-// far end on wide screens, then the search, last of all, on every page.
+// far end on wide screens, then the search, and last of all the way out to the Pilot hub, on every page.
 import BackLink from './BackLink.astro';import { destinations } from '../data/home';
 type NavLink = { href: string; label: string };
 interface Props {
@@ -40,4 +40,9 @@ const searching = Astro.url.pathname.startsWith('/search');
     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
       aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 20 20" /></svg><span class="nav-search-label" aria-hidden="true">搜索</span>
   </a>
+  <!-- Out of ArtPilot, up to the Pilot hub that holds all six sites: last in the bar, after a hairline. The click closes
+       the hub's curtain first (the bridge script in Base.astro); without scripts it is a plain link. -->
+  <a class="nav-pilot" href="https://pilot-hub.pages.dev/?from=ArtPilot" onclick="window.PilotBridge&&PilotBridge.back(event)"
+    aria-label="返回 Pilot"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17 7 7M7 15V7h8" /></svg><span lang="en">Pilot</span></a>
 </nav>
